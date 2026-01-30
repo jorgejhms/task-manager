@@ -1,0 +1,41 @@
+# Dependencies
+node_modules
+
+# Build output
+dist
+.build
+
+# Environment
+.env
+.env.local
+.env.*.local
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+# IDE
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# Testing
+coverage
+
+# Misc
+*.tgz
+.wrangler
+.wrangler.toml.bak
+
+# Cloudflare
+.dev.vars
+.mf

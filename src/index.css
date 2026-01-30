@@ -1,0 +1,28 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Synthwave Effects */
+@layer components {
+  .glow-text {
+    text-shadow: 0 0 10px rgba(80, 250, 123, 0.5);
+  }
+  
+  .glow-box {
+    box-shadow: 0 0 20px rgba(80, 250, 123, 0.5);
+  }
+  
+  .neon-text {
+    text-shadow: 
+      0 0 10px rgba(80, 250, 123, 0.5),
+      0 0 20px rgba(80, 250, 123, 0.3),
+      0 0 30px rgba(80, 250, 123, 0.3);
+  }
+  
+  .neon-box {
+    box-shadow: 
+      0 0 10px rgba(80, 250, 123, 0.5),
+      0 0 20px rgba(80, 250, 123, 0.3),
+      inset 0 0 10px rgba(80, 250, 123, 0.1);
+  }
+}
