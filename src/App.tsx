@@ -1,9 +1,9 @@
 import { useState, useEffect } from 'react';
-import { Link, Outlet } from '@tanstack/react-router';
-import { 
-  LayoutDashboard, 
-  CheckSquare, 
-  Settings, 
+import { Link, useNavigate, Outlet } from '@tanstack/react-router';
+import {
+  LayoutDashboard,
+  CheckSquare,
+  Settings,
   LogOut,
   Menu,
   X,
@@ -15,6 +15,7 @@ import { cn } from '@/lib/utils';
 export default function App() {
   const [user, setUser] = useState<any>(null);
   const [sidebarOpen, setSidebarOpen] = useState(false);
+  const navigate = useNavigate();
 
   useEffect(() => {
     // Simular autenticación - en producción esto vendría de una sesión real
@@ -34,6 +35,11 @@ export default function App() {
     { name: 'Configuración', href: '/settings', icon: Settings },
   ];
 
+  const handleLogout = () => {
+    setUser(null);
+    navigate({ to: '/login' });
+  };
+
   if (!user) {
     return (
       <div className="min-h-screen flex items-center justify-center bg-bg-primary crt-scanline">
@@ -49,17 +55,17 @@ export default function App() {
       {/* CRT overlay effect */}
       <div className="fixed inset-0 crt-scanline pointer-events-none z-50 opacity-10" />
       <div className="fixed inset-0 grid-bg pointer-events-none z-40" />
-      
+
       {/* Mobile sidebar backdrop */}
       {sidebarOpen && (
-        <div 
+        <div
           className="fixed inset-0 bg-black/50 z-30 lg:hidden"
           onClick={() => setSidebarOpen(false)}
         />
       )}
-      
+
       {/* Sidebar */}
-      <aside 
+      <aside
         className={cn(
           "fixed top-0 left-0 z-40 h-screen w-64 bg-bg-secondary border-r border-fg-secondary/30 transition-transform duration-300 lg:translate-x-0",
           sidebarOpen ? "translate-x-0" : "-translate-x-full"
@@ -83,7 +89,7 @@ export default function App() {
               <X className="w-5 h-5" />
             </Button>
           </div>
-          
+
           {/* Navigation */}
           <nav className="flex-1 p-4 space-y-2 overflow-y-auto">
             {navigation.map((item) => {
@@ -101,13 +107,13 @@ export default function App() {
               );
             })}
           </nav>
-          
+
           {/* User info */}
           <div className="p-4 border-t border-fg-secondary/30">
             <div className="flex items-center gap-3 mb-3">
               <div className="w-10 h-10 rounded-full bg-accent-primary/20 border-2 border-accent-primary flex items-center justify-center">
                 <span className="text-sm font-bold text-accent-primary">
-                  {user.name.split(' ').map(n => n[0]).join('').toUpperCase()}
+                  {user.name.split(' ').map((n: string) => n[0]).join('').toUpperCase()}
                 </span>
               </div>
               <div className="flex-1 min-w-0">
@@ -115,16 +121,16 @@ export default function App() {
                 <p className="text-xs text-fg-secondary truncate">@{user.username}</p>
               </div>
             </div>
-            <Link to="/login" className="w-full">
+            <button onClick={handleLogout} className="w-full">
               <Button variant="outline" className="w-full" size="sm">
                 <LogOut className="w-4 h-4 mr-2" />
                 Cerrar Sesión
               </Button>
-            </Link>
+            </button>
           </div>
         </div>
       </aside>
-      
+
       {/* Main content */}
       <div className="lg:ml-64">
         {/* Header */}
@@ -156,7 +162,7 @@ export default function App() {
             </div>
           </div>
         </header>
-        
+
         {/* Page content */}
         <main className="p-6">
           <Outlet />
